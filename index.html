@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1024, initial-scale=1.0">
+  <title>ARCHIEVAL 360 - Innovadoc</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- PANTALLA DE LOGIN -->
+  <div id="vista-login" class="login-container">
+    <div class="login-card">
+      <div class="login-header">
+        <h2>innovadoc</h2>
+        <p>ARCHIEVAL 360 - Diagnóstico Integral</p>
+      </div>
+
+      <div id="login-error" class="login-alert d-none">
+        Usuario o contraseña incorrectos. Inténtelo nuevamente.
+      </div>
+
+      <form id="form-login">
+        <div class="field-group" style="margin-bottom: 15px;">
+          <label for="login-usuario">Nombre de usuario:</label>
+          <input type="text" id="login-usuario" placeholder="Ej: admin" required>
+        </div>
+
+        <div class="field-group" style="margin-bottom: 20px;">
+          <label for="login-password">Contraseña:</label>
+          <input type="password" id="login-password" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Ingresar al Sistema</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- BARRA SUPERIOR AZUL -->
+  <header class="top-bar d-none" id="app-header">
+    <div class="brand-section">
+      <h1 class="app-title">ARCHIEVAL 360</h1>
+      <span class="sub-title">| Diagnóstico Integral de Archivos</span>
+    </div>
+
+    <div class="diag-header-form">
+      <div class="form-group-inline">
+        <label for="nombre-entidad">Entidad evaluada:</label>
+        <input type="text" id="nombre-entidad" placeholder="Ej: Ministerio de Justicia">
+      </div>
+      <div class="form-group-inline">
+        <label for="fecha-diagnostico">Fecha:</label>
+        <input type="date" id="fecha-diagnostico">
+      </div>
+    </div>
+
+    <div class="user-info">
+      <span class="user-name" id="display-user-name">Administrador</span>
+      <small class="user-role" id="display-user-username">Rol: Administrador</small>
+    </div>
+  </header>
+
+  <!-- ESTRUCTURA CON MENÚ LATERAL Y CONTENIDO -->
+  <div class="main-layout d-none" id="app-main">
+    
+    <!-- MENÚ LATERAL IZQUIERDO COLAPSABLE -->
+    <aside class="sidebar" id="sidebar-menu">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <h2 style="text-transform: uppercase !important;">ARCHIEVAL 360</h2>
+          <small>Gestión documental inteligente</small>
+        </div>
+        <button type="button" id="btn-toggle-menu" class="btn-toggle" title="Contraer / Desplegar menú">☰</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-btn active" data-target="vista-bienvenida">Inicio / Bienvenida</button>
+        <button class="nav-btn" data-target="vista-registro">Registro de Diagnósticos</button>
+        <button class="nav-btn" data-target="vista-dashboard">Dashboard</button>
+        <button class="nav-btn" data-target="vista-entidad">Información de la Entidad</button>
+        
+        <button class="nav-btn" data-aspecto="aspectosAdministrativos">Aspectos Administrativos</button>
+        <button class="nav-btn" data-aspecto="instrumentosArchivisticos">Instrumentos Archivísticos</button>
+        <button class="nav-btn" data-aspecto="preservacionConservacion">Preservación y Conservación</button>
+        
+        <button class="nav-btn" data-target="vista-resultados">Resultados</button>
+      </nav>
+    </aside>
+
+    <main class="content-area">
+
+      <!-- VISTA: BIENVENIDA -->
+      <section id="vista-bienvenida" class="vista-page active">
+        <div class="panel" style="text-align: center; padding: 40px 20px;">
+          <h2 style="font-size: 28px; color: #0b2545; margin-bottom: 15px;">¡Bienvenido a ARCHIEVAL 360!</h2>
+          <p style="font-size: 15px; color: #64748b; max-width: 600px; margin: 0 auto 25px auto; line-height: 1.6;">
+            Sistema inteligente para el Diagnóstico Integral de Archivos. Selecciona una opción en el menú de la izquierda para comenzar a evaluar la entidad o consultar los resultados.
+          </p>
+          <div style="display: inline-block; background-color: #f8fafc; border: 1px solid #e2e8f0; padding: 20px; border-radius: 8px; text-align: left; max-width: 450px;">
+            <h4 style="color: #0b2545; margin-bottom: 10px; font-size: 14px;">Módulos disponibles:</h4>
+            <ul style="margin-left: 20px; font-size: 13px; color: #475569; display: flex; flex-direction: column; gap: 6px;">
+              <li><strong>Registro de Diagnósticos:</strong> Tabla general con el historial de diagnósticos.</li>
+              <li><strong>Dashboard:</strong> Visualiza el cumplimiento general.</li>
+              <li><strong>Información de la Entidad:</strong> Datos institucionales.</li>
+              <li><strong>Módulos de Diagnóstico:</strong> Aspectos administrativos, instrumentos y preservación.</li>
+              <li><strong>Resultados:</strong> Resumen detallado por categoría.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA: REGISTRO DE DIAGNÓSTICOS -->
+      <section id="vista-registro" class="vista-page">
+        <div class="panel">
+          <h3 class="tabla-titulo">ÚLTIMOS DIAGNÓSTICOS REGISTRADOS</h3>
+          
+          <div class="tabla-container">
+            <table class="tabla-diagnosticos">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>ENTIDAD</th>
+                  <th>FECHA</th>
+                  <th>USUARIO</th>
+                  <th>CUMPLIMIENTO</th>
+                  <th>ACCIONES</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-registros-body">
+                <tr class="sin-registros">
+                  <td colspan="6">No hay diagnósticos registrados por el momento.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA: DASHBOARD -->
+      <section id="vista-dashboard" class="vista-page">
+        <div class="cards">
+          <div class="card">
+            <h3>Resultado General</h3>
+            <p class="metric" id="dash-porcentaje-global">0%</p>
+            <span>Cumplimiento global</span>
+          </div>
+          <div class="card">
+            <h3>Categorías Evaluadas</h3>
+            <p class="metric" id="dash-categorias-total">0 de 3</p>
+          </div>
+          <div class="card">
+            <h3>Ítems Evaluados</h3>
+            <p class="metric" id="dash-items-total">0</p>
+            <span>Total de preguntas</span>
+          </div>
+          <div class="card">
+            <h3>Cumplimiento Promedio</h3>
+            <p class="metric highlight" id="dash-nivel-global">Pendiente</p>
+            <span id="dash-estado-subtexto">Sin diagnóstico</span>
+          </div>
+        </div>
+
+        <div class="panel style-chart-panel" style="margin-top: 25px;">
+          <h3 class="chart-title">DESEMPEÑO POR CATEGORÍA</h3>
+          <div class="chart-container" style="position: relative; height: 320px; width: 100%;">
+            <canvas id="graficoDesempeno"></canvas>
+          </div>
+          
+          <div class="chart-legend">
+            <div class="legend-item"><span class="legend-color legend-optimo"></span> Óptimo (90% - 100%)</div>
+            <div class="legend-item"><span class="legend-color legend-satisfactorio"></span> Satisfactorio (70% - 89%)</div>
+            <div class="legend-item"><span class="legend-color legend-aceptable"></span> Aceptable (50% - 69%)</div>
+            <div class="legend-item"><span class="legend-color legend-deficiente"></span> Deficiente (&lt; 50%)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA INFORMACIÓN DE LA ENTIDAD -->
+      <section id="vista-entidad" class="vista-page">
+        <div class="panel">
+          <h2>Información General de la Entidad</h2>
+          <p class="panel-desc" style="font-size: 13px; color: #64748b; margin-bottom: 20px;">
+            Diligencie los datos institucionales del sujeto obligado evaluado:
+          </p>
+
+          <form id="form-info-entidad" class="grid-form">
+            <div class="field-group">
+              <label for="ent-razon">Nombre / Razón Social:</label>
+              <input type="text" id="ent-razon" placeholder="Ej: Ministerio de Justicia">
+            </div>
+
+            <div class="field-group">
+              <label for="ent-nit">NIT / Identificación:</label>
+              <input type="text" id="ent-nit" placeholder="Ej: 900.123.456-7">
+            </div>
+
+            <div class="field-group">
+              <label for="ent-sector">Sector:</label>
+              <select id="ent-sector">
+                <option value="Público">Público</option>
+                <option value="Privado">Privado</option>
+                <option value="Mixto">Mixto</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="ent-orden">Orden / Nivel:</label>
+              <select id="ent-orden">
+                <option value="Nacional">Nacional</option>
+                <option value="Territorial">Territorial</option>
+                <option value="Municipal">Municipal</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="ent-representante">Representante Legal / Directivo:</label>
+              <input type="text" id="ent-representante" placeholder="Nombre completo">
+            </div>
+
+            <div class="field-group">
+              <label for="ent-cargado-archivo">Responsable de Gestión Documental:</label>
+              <input type="text" id="ent-cargado-archivo" placeholder="Nombre del encargado/a">
+            </div>
+
+            <div class="field-group" style="grid-column: 1 / -1;">
+              <label for="ent-direccion">Sede / Dirección Principal:</label>
+              <input type="text" id="ent-direccion" placeholder="Dirección de la entidad">
+            </div>
+
+            <button type="button" id="btn-guardar-entidad" class="btn btn-primary" style="grid-column: 1 / -1; margin-top: 10px;">Guardar Información Institucional</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- VISTA FORMULARIO DIAGNÓSTICO -->
+      <section id="vista-diagnostico" class="vista-page">
+        <div class="panel">
+          <h2 id="titulo-aspecto-actual">Módulo de Diagnóstico</h2>
+          <p class="panel-desc" style="font-size: 13px; color: #64748b; margin-bottom: 20px;">
+            Responde los ítems correspondientes a esta categoría:
+          </p>
+          
+          <div id="contenedor-preguntas"></div>
+
+          <button id="btn-ejecutar-calculo" class="btn btn-primary" style="margin-top: 15px;">Guardar y Procesar Módulo</button>
+        </div>
+      </section>
+
+      <!-- VISTA RESULTADOS -->
+      <section id="vista-resultados" class="vista-page">
+        <div class="panel">
+          <div style="margin-bottom: 20px;">
+            <h2>Resumen por Categoría</h2>
+            <p style="font-size: 13px; color: #64748b; margin-top: 4px;">
+              Desglose de respuestas y nivel de cumplimiento obtenido en cada dimensión archivística:
+            </p>
+          </div>
+
+          <table class="tabla-resultados">
+            <thead>
+              <tr>
+                <th>Categoría</th>
+                <th>Sí</th>
+                <th>No</th>
+                <th>Parcial</th>
+                <th>Total</th>
+                <th>Cumplimiento</th>
+                <th>Nivel</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-cuerpo-resultados">
+            </tbody>
+          </table>
+
+          <div class="acciones-resultados">
+            <button id="btn-generar-plan-mejora" class="btn btn-warning">
+              📋 Plan de Mejora
+            </button>
+            <button id="btn-generar-informe" class="btn btn-primary">
+              📄 Generar y Ver Informe
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL PLAN DE MEJORA -->
+  <div id="modal-plan-mejora" class="modal-backdrop d-none">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2>📋 Plan de Mejora y Acciones Correctivas</h2>
+          <small id="plan-mejora-entidad-nombre">Nombre de la entidad</small>
+        </div>
+        <button class="modal-close" onclick="cerrarModalPlanMejora()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="tabla-container">
+          <table class="tabla-resultados">
+            <thead>
+              <tr>
+                <th style="width: 50px;">N°</th>
+                <th style="width: 160px;">Aspecto</th>
+                <th>Ítem / Aspecto Evaluado</th>
+                <th style="width: 90px; text-align: center;">Respuesta</th>
+                <th>Acción Correctiva Sugerida</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-plan-mejora-body">
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="cerrarModalPlanMejora()">Cerrar</button>
+        <button class="btn btn-primary" onclick="window.print()">🖨️ Imprimir / Exportar Plan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL INFORME TÉCNICO DE DIAGNÓSTICO -->
+  <div id="modal-informe" class="modal-backdrop d-none">
+    <div class="modal-card" style="max-width: 850px;">
+      <div class="modal-header">
+        <div>
+          <h2>📄 Informe Ejecutivo de Diagnóstico Archivístico</h2>
+          <small id="informe-entidad-nombre">Nombre de la entidad</small>
+        </div>
+        <button class="modal-close" onclick="cerrarModalInforme()">&times;</button>
+      </div>
+      <div class="modal-body" id="contenido-informe-imprimir" style="padding: 25px; background: #fff; color: #1e293b;">
+        <div style="border-bottom: 2px solid #0b2545; padding-bottom: 15px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <h1 style="font-size: 20px; color: #0b2545; margin: 0; text-transform: uppercase;">INNOVADOC - ARCHIEVAL 360</h1>
+            <h3 style="font-size: 13px; color: #64748b; margin: 4px 0 0 0;">Informe Técnico de Diagnóstico Integral de Archivos</h3>
+          </div>
+          <div style="text-align: right; font-size: 12px; color: #475569;">
+            <p style="margin: 0;"><strong>Fecha:</strong> <span id="inf-fecha">-</span></p>
+            <p style="margin: 2px 0 0 0;"><strong>Evaluador:</strong> <span id="inf-evaluador">-</span></p>
+          </div>
+        </div>
+
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 15px; margin-bottom: 20px; font-size: 13px;">
+          <h4 style="margin: 0 0 8px 0; color: #0b2545;">1. Información General de la Entidad</h4>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+            <p style="margin:0;"><strong>Entidad:</strong> <span id="inf-entidad">-</span></p>
+            <p style="margin:0;"><strong>NIT / ID:</strong> <span id="inf-nit">-</span></p>
+            <p style="margin:0;"><strong>Sector:</strong> <span id="inf-sector">-</span></p>
+            <p style="margin:0;"><strong>Responsable Archivo:</strong> <span id="inf-responsable">-</span></p>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+          <h4 style="margin: 0 0 10px 0; color: #0b2545; font-size: 14px;">2. Consolidado General de Cumplimiento</h4>
+          <div style="display: flex; gap: 15px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px; padding: 15px; align-items: center;" id="inf-card-cumplimiento">
+            <div style="text-align: center; padding-right: 20px; border-right: 1px solid #cbd5e1;">
+              <span style="font-size: 32px; font-weight: bold; color: #0b2545;" id="inf-porcentaje">0%</span>
+              <div style="font-size: 11px; color: #64748b; font-weight: bold;">CUMPLIMIENTO</div>
+            </div>
+            <div>
+              <p style="margin: 0 0 4px 0; font-size: 15px; font-weight: bold; color: #0b2545;" id="inf-nivel">Nivel Pendiente</p>
+              <p style="margin: 0; font-size: 12px; color: #475569;" id="inf-resumen-texto">El sistema ha procesado la evaluación correspondiente a las dimensiones archivísticas.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h4 style="margin: 0 0 10px 0; color: #0b2545; font-size: 14px;">3. Desglose de Desempeño por Categoría</h4>
+          <table class="tabla-resultados" style="width: 100%; border-collapse: collapse; font-size: 12px;">
+            <thead>
+              <tr style="background: #0b2545; color: white;">
+                <th style="padding: 8px; text-align: left;">Dimensión Evaluada</th>
+                <th style="padding: 8px; text-align: center;">Sí</th>
+                <th style="padding: 8px; text-align: center;">Parcial</th>
+                <th style="padding: 8px; text-align: center;">No</th>
+                <th style="padding: 8px; text-align: center;">Cumplimiento</th>
+              </tr>
+            </thead>
+            <tbody id="inf-tabla-desglose">
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="cerrarModalInforme()">Cerrar</button>
+        <button class="btn btn-primary" onclick="descargarOImprimirInforme()">🖨️ Imprimir / Guardar PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIBRERÍAS EXTERNAS Y SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  
+  <!-- 1. Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+  <!-- 2. Scripts de la App -->
+  <script src="calculadora.js"></script>
+  <script src="ui.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
